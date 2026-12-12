@@ -1,3 +1,1 @@
-# Simplified Dilithium
-
-This is a simple Python version of Dilithium (ML-DSA), a post-quantum signature scheme, showing how keys are created and how messages are signed and checked. It's only meant for learning, not real security, and you can run it with `python Implementation.py`.
+I wrote this simplified version of the Dilithium (ML-DSA) signature scheme during my L3 research internship on lattice-based post-quantum cryptography. It walks through key generation, signing and verification, but it is a teaching tool and should not be used for real security.
