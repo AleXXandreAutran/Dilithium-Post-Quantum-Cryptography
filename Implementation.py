@@ -1,5 +1,5 @@
 """
-toy_dilithium_fixed.py
+Implementation.py
 NON-SECURE implementation inspired by CRYSTALS-Dilithium.
 """
 
@@ -35,7 +35,7 @@ def poly_sub(a: List[int], b: List[int]) -> List[int]:
 
 def poly_mul(a: List[int], b: List[int]) -> List[int]:
     """
-    Naive convolution mod q and x^n + 1 (indices wrap around).
+    Naive multiplication mod q and x^n + 1 (so x^n = -1).
     Complexity is O(n^2), but fine for the demo.
     """
     n = P.n
@@ -43,7 +43,11 @@ def poly_mul(a: List[int], b: List[int]) -> List[int]:
     for i in range(n):
         ai = a[i]
         for j in range(n):
-            res[(i + j) % n] = (res[(i + j) % n] + ai * b[j]) % P.q
+            k = i + j
+            if k < n:
+                res[k] = (res[k] + ai * b[j]) % P.q
+            else:
+                res[k - n] = (res[k - n] - ai * b[j]) % P.q
     return res
 
 def poly_scalar_mul(a: List[int], s: int) -> List[int]:
